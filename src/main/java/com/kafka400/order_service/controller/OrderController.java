@@ -1,8 +1,10 @@
-package com.kafka400.order_service.api;
+package com.kafka400.order_service.controller;
 
-import com.kafka400.order_service.domain.Order;
+import com.kafka400.order_service.dto.CreateOrderRequest;
+import com.kafka400.order_service.entity.Order;
 import com.kafka400.order_service.service.OrderService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,11 +12,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/orders")
 public class OrderController {
 
-    private final OrderService orderService;
-
-    public OrderController(OrderService orderService) {
-        this.orderService = orderService;
-    }
+    @Autowired
+    private OrderService orderService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

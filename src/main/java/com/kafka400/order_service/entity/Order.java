@@ -1,18 +1,21 @@
-package com.kafka400.order_service.domain;
+package com.kafka400.order_service.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+//import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
+@NoArgsConstructor
 @Getter
 @Entity
-@Table(name = "orders")
+@Table(name = "customer_order")
 public class Order {
 
     @Id
-    private String orderId;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID orderId;
 
     @Column(nullable = false)
     private String customerName;
@@ -26,22 +29,16 @@ public class Order {
     @Column(nullable = false)
     private int quantity;
 
-    protected Order() {
-        // Required by JPA
-    }
-
+    //    @Builder
     public Order(
-            String orderId,
             String customerName,
             String deliveryAddress,
             String itemName,
             int quantity
     ) {
-        this.orderId = orderId;
         this.customerName = customerName;
         this.deliveryAddress = deliveryAddress;
         this.itemName = itemName;
         this.quantity = quantity;
     }
-
 }

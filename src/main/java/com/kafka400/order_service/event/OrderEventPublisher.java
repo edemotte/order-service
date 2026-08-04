@@ -21,7 +21,7 @@ public class OrderEventPublisher {
     public void publish(OrderCreatedEvent event) {
         kafkaTemplate.send(
                 orderCreatedTopic,
-                event.orderId(),
+                event.orderId().toString(),
                 event
         );
     }

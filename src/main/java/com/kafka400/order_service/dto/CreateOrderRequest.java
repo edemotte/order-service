@@ -1,4 +1,4 @@
-package com.kafka400.order_service.api;
+package com.kafka400.order_service.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
